@@ -5,12 +5,17 @@ import type { AcquisitionProvider, AcquisitionResult } from '../types';
 import type { AcquisitionProfile } from '../profiles';
 
 async function scrape(url: URL, profile: AcquisitionProfile, proxy: 'basic' | 'stealth', signal: AbortSignal): Promise<AcquisitionResult> {
-  const res = await fetch(`${serverEnv.firecrawlBaseUrl.replace(/\/$/, '')}/v1/scrape`, {
+  const res = await fetch(`${serverEnv.firecrawlBaseUrl.replace(/\/$/, '')}/v2/scrape`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${serverEnv.firecrawlApiKey}` },
     body: JSON.stringify({
-      url: url.toString(), formats: ['markdown'], onlyMainContent: true, blockAds: true,
-      removeBase64Images: true, proxy, waitFor: proxy === 'stealth' ? 3500 : 1200,
+      url: url.toString(),
+      // v2 nests scrape options under scrapeOptions (v1 accepted them flat).
+      // Values are unchanged from the v1 call so behavior stays identical.
+      scrapeOptions: {
+        formats: ['markdown'], onlyMainContent: true, blockAds: true,
+        removeBase64Images: true, proxy, waitFor: proxy === 'stealth' ? 3500 : 1200,
+      },
     }),
     signal,
   });

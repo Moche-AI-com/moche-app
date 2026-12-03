@@ -159,6 +159,8 @@ export const serverEnv = {
 
   ingestionDevFallback: bool(process.env.INGESTION_DEV_FALLBACK, false),
   firecrawlApiKey: process.env.FIRECRAWL_API_KEY ?? '',
+  // Version-less on purpose: the provider appends /v2/scrape itself. The Firecrawl v1
+  // API returns HTTP 410 from 2026-12-10 15:00 UTC, so do not point this at a /v1 base.
   firecrawlBaseUrl: process.env.FIRECRAWL_BASE_URL ?? 'https://api.firecrawl.dev',
   // Optional self-hosted Crawl4AI endpoint. No provider is attempted until this is configured.
   crawl4aiBaseUrl: process.env.CRAWL4AI_BASE_URL ?? '',
